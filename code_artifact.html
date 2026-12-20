@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>공릉중학교 전교학생회장 선거 | 기호 4번 김유빈</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1D37',
+            royal: '#0070F3',
+            cerulean: '#0284C7',
+            skyLight: '#38BDF8',
+            skySoft: '#E0F2FE',
+            teal: '#0D9488',
+            tealSoft: '#CCFBF1',
+            aqua: '#06B6D4',
+            mist: '#F5F8FC',
+            line: '#DCE6F2',
+            ink: '#1E293B',
+            muted: '#5A6B82'
+          },
+          fontFamily: {
+            sans: ['Pretendard Variable', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['GmarketSansBold', 'Pretendard Variable', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Fonts: Pretendard & GmarketSans -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style>
+    @font-face {
+      font-family: 'GmarketSansBold';
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: #EAF0F7;
+      color: #1E293B;
+      font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mobile-shell {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #F5F8FC;
+      box-shadow: 0 0 40px rgba(10, 29, 55, 0.08);
+      position: relative;
+    }
+
+    .editorial-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(10, 29, 55, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(10, 29, 55, 0.035) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* 스크롤 페이드인 애니메이션 (고급 스태거 리빌) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger-delay, 0ms);
+    }
+    .reveal.visible .stagger-item,
+    .stagger-item.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* 히어로 순차 등장 애니메이션 */
+    @keyframes heroFadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .hero-animate {
+      opacity: 0;
+      animation: heroFadeSlide 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-delay: var(--hero-delay, 0ms);
+    }
+
+    /* 은은한 배경 글로우 플로팅 효과 */
+    @keyframes glowFloat {
+      0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(10px, -12px) scale(1.08);
+        opacity: 0.7;
+      }
+    }
+    .hero-glow-1 {
+      animation: glowFloat 7s ease-in-out infinite;
+    }
+    .hero-glow-2 {
+      animation: glowFloat 9s ease-in-out infinite reverse;
+    }
+
+    /* 카드 호버/터치 인터랙션 (미세 부양 + 블루/청록 보더 글로우) */
+    .interactive-card {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.32s ease;
+    }
+    .interactive-card:hover,
+    .interactive-card:active {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px -8px rgba(0, 112, 243, 0.16), 0 0 0 1px rgba(13, 148, 136, 0.25);
+      border-color: rgba(56, 189, 248, 0.7);
+    }
+    .interactive-card-dark {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+                  box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .interactive-card-dark:hover,
+    .interactive-card-dark:active {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 28px -8px rgba(0, 112, 243, 0.35), 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+
+    /* 최상단 스크롤 진행률 바 */
+    #reading-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #0070F3 0%, #38BDF8 50%, #0D9488 100%);
+      transition: width 0.08s linear;
+      pointer-events: none;
+    }
+
+    /* 아코디언 부드러운 전환 */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0.4;
+      transition: grid-template-rows 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.32s ease;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item.open .accordion-icon {
+      transform: rotate(180deg);
+    }
+
+    /* 띠배너 마키 애니메이션 */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+
+    /* 응원 파티클 애니메이션 */
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(0.8) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--tx)), -95px) scale(1.35) rotate(var(--rot));
+      }
+    }
+    .cheer-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 19px;
+      font-weight: 800;
+      animation: floatUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* 커스텀 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 손글씨 느낌의 서명 폰트 스타일 */
+    .signature-text {
+      font-family: 'GmarketSansBold', sans-serif;
+      letter-spacing: 0.14em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 최상단 스크롤 진행률 바 -->
+  <div id="reading-progress-bar" aria-hidden="true"></div>
+
+  <!-- 메인 모바일 프레임 -->
+  <div class="mobile-shell pb-24">
+
+    <!-- 1. 상단 고정 내비게이션 바 -->
+    <header class="sticky top-0 z-40 bg-mist/90 backdrop-blur-md border-b border-line px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-md bg-royal text-white text-[11px] font-bold tracking-tight shrink-0" id="nav-badge">
+          기호 4번
+        </span>
+        <span class="text-[13px] font-bold text-navy truncate tracking-tight">
+          공릉중 전교학생회장 선거
+        </span>
+      </div>
+    </header>
+
+    <!-- 2. 히어로 섹션 (매거진 커버 스타일 & 포스터) -->
+    <section class="relative overflow-hidden pt-7 pb-6 px-5 editorial-grid-bg">
+      <!-- 은은한 배경 글로우 플로팅 -->
+      <div class="hero-glow-1 pointer-events-none absolute -top-14 -right-14 w-48 h-48 rounded-full bg-skyLight/20 blur-3xl"></div>
+      <div class="hero-glow-2 pointer-events-none absolute top-40 -left-16 w-44 h-44 rounded-full bg-teal/15 blur-3xl"></div>
+
+      <!-- 상단 에디토리얼 메타 라인 -->
+      <div class="hero-animate relative z-10 flex items-center justify-between text-[11px] font-semibold text-muted mb-5 border-b border-navy/15 pb-2" style="--hero-delay: 40ms;">
+        <span class="tracking-widest uppercase">2026 GONGNEUNG ELECTION</span>
+        <span class="text-teal font-bold">● 공식 후보자 페이지</span>
+      </div>
+
+      <!-- 강렬한 슬로건 -->
+      <div class="hero-animate relative z-10 mb-6" style="--hero-delay: 140ms;">
+        <p class="inline-block text-xs font-bold text-cerulean tracking-tight mb-2">
+          말뿐인 공약은 이제 그만.
+        </p>
+        <h1 id="hero-slogan" class="font-display text-[28px] leading-[1.28] text-navy tracking-tight break-keep">
+          공릉중의 오늘을 바꿀<br />
+          <span class="relative inline-block">
+            <span class="relative z-10">진짜 실행력</span>
+            <span class="absolute left-0 bottom-1 w-full h-3 bg-skyLight/35 -z-0 rounded-sm"></span>
+          </span>으로 증명합니다.
+        </h1>
+      </div>
+
+      <!-- 기호 번호 & 후보자 이름 타이틀 블록 -->
+      <div class="hero-animate relative z-10 flex items-end justify-between bg-navy text-white rounded-2xl p-4 mb-5 shadow-md border border-white/10" style="--hero-delay: 240ms;">
+        <div>
+          <span class="text-[11px] text-skySoft/75 font-medium block mb-0.5">공릉중학교 전교학생회장 후보</span>
+          <div class="flex items-baseline gap-2">
+            <span id="hero-number" class="font-display text-2xl text-skyLight">기호 4번</span>
+            <span id="hero-name" class="font-display text-3xl tracking-tight">김유빈</span>
+          </div>
+        </div>
+      </div>
+      <!-- 선거 포스터 사진 영역 (A4 비율 210:297 액자형 프레임) -->
+      <div class="hero-animate relative z-10" style="--hero-delay: 340ms;">
+        <div class="bg-white p-3 rounded-2xl shadow-md border border-line">
+          <div
+            id="poster-frame"
+            style="aspect-ratio: 210 / 297;"
+            class="relative w-full rounded-xl overflow-hidden bg-navy flex flex-col justify-between"
+          >
+            <!-- 업로드된 실제 포스터 이미지 -->
+            <img
+              id="poster-preview-img"
+              src=""
+              alt="선거 포스터"
+              class="hidden w-full h-full object-contain bg-navy"
+            />
+
+            <!-- 기본 상태: 딥 오션 네이비 & 청록·스카이 그래픽 포스터 목업 -->
+            <div id="poster-placeholder" class="w-full h-full p-5 flex flex-col justify-between relative overflow-hidden bg-gradient-to-br from-[#0A1D37] via-[#0F2D54] to-[#082F49] text-white">
+              <!-- 그래픽 장식 원 -->
+              <div class="absolute -right-12 -top-12 w-44 h-44 rounded-full bg-royal/30 blur-2xl"></div>
+              <div class="absolute -left-10 bottom-10 w-36 h-36 rounded-full bg-teal/30 blur-2xl"></div>
+
+              <div class="relative z-10 flex items-center justify-between border-b border-white/15 pb-3">
+                <span class="text-[10px] font-bold tracking-[0.2em] text-skySoft/80">GONGNEUNG MIDDLE SCHOOL</span>
+                <span id="poster-mock-num" class="px-2 py-0.5 rounded bg-royal text-white text-[11px] font-bold">기호 4번</span>
+              </div>
+
+              <div class="relative z-10 my-auto text-center px-2">
+                <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-white/10 border border-skyLight/30 flex items-center justify-center backdrop-blur-sm">
+                  <svg class="w-7 h-7 text-skyLight" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z" />
+                  </svg>
+                </div>
+                <p class="font-display text-lg leading-snug mb-2">
+                  공식 선거 포스터<br />준비 중입니다
+                </p>
+                <p class="text-xs text-skySoft/80 leading-relaxed">
+                  공릉중학교 전교학생회장 선거<br />공식 포스터가 곧 공개됩니다.
+                </p>
+              </div>
+
+              <div class="relative z-10 flex items-center justify-between pt-3 border-t border-white/15 text-[11px] text-white/70">
+                <span id="poster-mock-name" class="font-bold text-white">후보자 김유빈</span>
+                <span class="text-skyLight font-semibold">2026 ELECTION</span>
+              </div>
+            </div>
+          </div>
+          <!-- 프레임 하단 캡션 -->
+          <div class="mt-2.5 px-1 flex items-center justify-between text-[11px] text-muted">
+            <span>OFFICIAL CAMPAIGN POSTER (A4)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 투표 일정 안내 띠배너 -->
+    <div class="bg-navy text-white py-2.5 overflow-hidden border-y border-navy">
+      <div class="marquee-track text-xs font-semibold tracking-wide">
+        <span class="mx-4">📅 <span class="vote-date-text text-skyLight">2026년 12월 29일 (화)</span> 공릉중학교 전교학생회장 선거</span>
+        <span class="text-aqua">•</span>
+        <span class="mx-4">소중한 한 표가 공릉중을 바꿉니다</span>
+        <span class="text-aqua">•</span>
+        <span class="mx-4">📅 <span class="vote-date-text text-skyLight">2026년 12월 29일 (화)</span> 공릉중학교 전교학생회장 선거</span>
+        <span class="text-aqua">•</span>
+        <span class="mx-4">소중한 한 표가 공릉중을 바꿉니다</span>
+        <span class="text-aqua">•</span>
+      </div>
+    </div>
+
+    <!-- 3. 후보자 특징 & 강점 (벤토 그리드 구성) -->
+    <section id="about" class="px-5 py-11 reveal">
+      <div class="mb-6">
+        <span class="text-[11px] font-bold tracking-widest text-teal uppercase">01 / CANDIDATE PROFILE</span>
+        <h2 class="font-display text-2xl text-navy mt-1">
+          왜 <span id="about-name" class="text-royal">김유빈</span>이어야 할까요?
+        </h2>
+        <p class="text-sm text-muted mt-1">말보다 행동으로, 우리 학교를 가장 잘 아는 후보입니다.</p>
+      </div>
+
+      <!-- 벤토 그리드 -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- 카드 1: 핵심 키워드 (Full width) -->
+        <div class="stagger-item interactive-card col-span-2 bg-white rounded-2xl p-4 border border-line shadow-sm" style="--stagger-delay: 40ms;">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold text-navy">핵심 키워드</span>
+            <span class="text-[10px] font-semibold text-muted">KEYWORDS</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-full bg-navy text-white text-xs font-semibold">#추진력_끝판왕</span>
+            <span class="px-3 py-1.5 rounded-full bg-skySoft text-cerulean border border-skyLight/40 text-xs font-bold">#소통하는_리더</span>
+            <span class="px-3 py-1.5 rounded-full bg-tealSoft text-teal border border-teal/25 text-xs font-bold">#공릉중_잘알</span>
+            <span class="px-3 py-1.5 rounded-full bg-mist text-navy border border-line text-xs font-semibold">#약속은_무조건_지킴</span>
+          </div>
+        </div>
+
+        <!-- 카드 2: 주요 이력/경험 (Full width) -->
+        <div class="stagger-item interactive-card-dark col-span-2 bg-navy text-white rounded-2xl p-4 shadow-sm relative overflow-hidden" style="--stagger-delay: 110ms;">
+          <div class="absolute right-3 top-3 text-white/10 font-display text-4xl select-none">EXP</div>
+          <span class="text-[11px] font-bold text-skyLight tracking-wider uppercase">주요 이력 및 활동</span>
+          <ul class="mt-3 space-y-2.5 text-[13px]">
+            <li class="flex items-start gap-2">
+              <span class="text-aqua font-bold mt-0.5">▪</span>
+              <div>
+                <span class="block font-semibold leading-snug">현) 공릉중 2학년 전교학생부회장</span>
+                <span class="text-skySoft/65 text-xs">(학생회 실무 총괄 및 학교 행사 기획·운영)</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-aqua font-bold mt-0.5">▪</span>
+              <span>1·2학년 연속 학급 반장 역임 <span class="text-skySoft/65 text-xs">(학급을 이끌어 온 검증된 리더십)</span></span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-aqua font-bold mt-0.5">▪</span>
+              <span>1·2학년 연속 모범상 수상 <span class="text-skySoft/65 text-xs">(성실함과 바른 태도로 인정받은 신뢰)</span></span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- 카드 2-0: 학생회 활동 & 주요 성과 (내용 추후 입력용 칸) -->
+        <div class="stagger-item interactive-card col-span-2 bg-white rounded-2xl p-4 border border-line shadow-sm" style="--stagger-delay: 145ms;">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <span class="text-[10px] font-bold text-royal tracking-wider uppercase block">STUDENT COUNCIL ACHIEVEMENTS</span>
+              <h3 class="font-bold text-[15px] text-navy">학생회 주요 활동 &amp; 성과</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-tealSoft text-teal border border-teal/20 text-[10px] font-bold">
+              실제 활동 기록
+            </span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="rounded-xl bg-mist border border-line/80 p-3 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-navy text-skyLight font-display text-[11px] shrink-0 mt-0.5">01</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-navy">공릉중 온·오프라인 건의함 개설</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed break-keep">학생들과의 소통 문제를 해결하기 위해 메모지에 직접 써서 넣는 오프라인 건의함과 오픈채팅 건의함을 함께 열어 누구나 편하게 의견을 전할 수 있도록 했습니다.</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-mist border border-line/80 p-3 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-royal text-white font-display text-[11px] shrink-0 mt-0.5">02</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-navy">우산 공용제 전면 리뉴얼</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed break-keep">새로운 우산으로 교체하고, 더 편하게 빌리면서도 반납 절차가 정확하고 체계적으로 관리되도록 운영 방식을 새롭게 바꿨습니다.</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-mist border border-line/80 p-3 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-teal text-white font-display text-[11px] shrink-0 mt-0.5">03</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-navy">담요 공용제 예약 사이트 직접 개발</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed break-keep">학생들이 담요를 편하게 예약·이용·반납할 수 있도록 전용 예약 웹사이트를 직접 기획하고 개발해 스마트한 이용 시스템을 도입했습니다.</p>
+              </div>
+            </div>
+            <div class="rounded-xl bg-mist border border-line/80 p-3 flex items-start gap-3">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-cerulean text-white font-display text-[11px] shrink-0 mt-0.5">04</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-navy">공릉중학교 학생회 헌법 제정</p>
+                <p class="text-[11px] text-muted mt-0.5 leading-relaxed break-keep">체계적이고 투명한 학생자치 운영의 기준을 세우기 위해, 학생회의 기본 원칙과 역할·의사결정 절차 및 학생 권익 보호 내용을 담은 학생회 헌법을 제정했습니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 카드 2-1: 나의 강점 & 특징 (MBTI ESFJ 맞춤 소개) -->
+        <div class="stagger-item interactive-card col-span-2 bg-white rounded-2xl p-4 border border-line shadow-sm" style="--stagger-delay: 180ms;">
+          <div class="flex items-center justify-between mb-2.5">
+            <div>
+              <span class="text-[10px] font-bold text-teal tracking-wider uppercase block">MY TRAITS &amp; MBTI</span>
+              <h3 class="font-bold text-[15px] text-navy">나의 강점 &amp; 특징</h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-skySoft text-royal border border-skyLight/40 text-xs font-display tracking-wide">
+              MBTI · ESFJ
+            </span>
+          </div>
+
+          <!-- ESFJ 핵심 한눈에 요약 -->
+          <div class="rounded-xl bg-mist border border-line/80 p-3 mb-2.5">
+            <p class="text-xs font-bold text-navy leading-snug mb-1">
+              먼저 다가가는 친화력, 끝까지 해내는 계획형(J) 리더
+            </p>
+            <p class="text-[11.5px] text-ink leading-relaxed break-keep">
+              작은 의견도 놓치지 않는 <strong class="text-royal">소통력</strong>, 갈등을 푸는 <strong class="text-teal">조율력</strong>, 약속을 결과로 만드는 <strong class="text-cerulean">책임감</strong>이 강점입니다.
+            </p>
+          </div>
+
+          <!-- ESFJ 핵심 키워드 태그 -->
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-full bg-skySoft/80 text-royal text-[11px] font-bold">#소통왕_ESFJ</span>
+            <span class="px-2.5 py-1 rounded-full bg-tealSoft text-teal border border-teal/20 text-[11px] font-bold">#공감능력만렙</span>
+            <span class="px-2.5 py-1 rounded-full bg-navy text-skyLight text-[11px] font-semibold">#끝까지책임지는J</span>
+          </div>
+        </div>
+
+        <!-- 카드 3: 강점 1 (Half) -->
+        <div class="stagger-item interactive-card bg-white rounded-2xl p-4 border border-line shadow-sm flex flex-col justify-between" style="--stagger-delay: 250ms;">
+          <div class="w-9 h-9 rounded-xl bg-skySoft text-royal flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-royal">STRENGTH 01</span>
+            <h3 class="font-bold text-[15px] text-navy mt-0.5">끝까지 해내는 실행력</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">
+              기획서 작성부터 선생님 협의까지, 말로만 끝내지 않고 결과물로 보여줍니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 카드 4: 강점 2 (Half) -->
+        <div class="stagger-item interactive-card bg-white rounded-2xl p-4 border border-line shadow-sm flex flex-col justify-between" style="--stagger-delay: 310ms;">
+          <div class="w-9 h-9 rounded-xl bg-tealSoft text-teal flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-teal">STRENGTH 02</span>
+            <h3 class="font-bold text-[15px] text-navy mt-0.5">편하게 말하는 소통력</h3>
+            <p class="text-xs text-muted mt-1.5 leading-relaxed">
+              1학년부터 3학년까지 누구든 복도에서 편하게 의견 낼 수 있는 열린 회장입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 카드 5: 강점 3 (Full width) -->
+        <div class="stagger-item interactive-card col-span-2 bg-white rounded-2xl p-4 border border-line shadow-sm flex items-center gap-4" style="--stagger-delay: 370ms;">
+          <div class="w-11 h-11 rounded-xl bg-navy text-skyLight flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-[10px] font-bold text-cerulean">STRENGTH 03</span>
+            <h3 class="font-bold text-[15px] text-navy">학교 현장을 아는 진짜 공감력</h3>
+            <p class="text-xs text-muted mt-0.5 leading-relaxed">
+              급식 줄, 쉬는 시간, 시험 기간의 불편함까지 학생 입장에서 직접 겪고 고민했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 구분선 -->
+    <div class="px-5"><div class="h-px bg-line"></div></div>
+
+    <!-- 4. 핵심 공약 섹션 (카테고리 필터 + 3단계 상세 아코디언) -->
+    <section id="pledges" class="px-5 py-11 reveal">
+      <div class="mb-5">
+        <span class="text-[11px] font-bold tracking-widest text-royal uppercase">02 / CORE PLEDGES</span>
+        <h2 class="font-display text-2xl text-navy mt-1">
+          지킬 수 있는 약속만<br />담았습니다
+        </h2>
+        <p class="text-sm text-muted mt-1">각 공약을 눌러 자세한 내용을 확인해 보세요.</p>
+      </div>
+
+      <!-- 카테고리 필터 탭 -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4" id="pledge-filters">
+        <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-full text-xs font-bold bg-navy text-white shrink-0 transition">
+          전체 (4)
+        </button>
+        <button type="button" data-filter="fun" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-muted border border-line shrink-0 transition">
+          재미·참여
+        </button>
+        <button type="button" data-filter="smart" class="filter-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-white text-muted border border-line shrink-0 transition">
+          스마트·학습
+        </button>
+      </div>
+
+      <!-- 공약 카드 리스트 (JS 렌더링) -->
+      <div id="pledge-list" class="space-y-3"></div>
+    </section>
+
+    <!-- 구분선 -->
+    <div class="px-5"><div class="h-px bg-line"></div></div>
+
+    <!-- 선거 홍보 영상 공간 (16:9) -->
+    <section id="campaign-video-section" class="px-5 py-10 reveal">
+      <div class="bg-white p-3 rounded-2xl shadow-md border border-line">
+        <div
+          id="video-frame"
+          class="relative w-full aspect-video rounded-xl overflow-hidden bg-navy cursor-pointer flex items-center justify-center group"
+          title="클릭하여 선거 홍보 영상을 업로드하세요"
+        >
+          <!-- 업로드된 실제 홍보 영상 -->
+          <video
+            id="campaign-video-player"
+            controls
+            playsinline
+            class="hidden w-full h-full object-contain bg-black"
+          ></video>
+
+          <!-- 기본 상태: 영상 플레이스홀더 -->
+          <div
+            id="video-placeholder"
+            class="w-full h-full p-5 flex flex-col items-center justify-center text-center relative overflow-hidden bg-gradient-to-br from-[#0A1D37] via-[#0F2D54] to-[#082F49] text-white"
+          >
+            <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-royal/25 blur-2xl"></div>
+            <div class="absolute -left-10 -bottom-10 w-32 h-32 rounded-full bg-teal/25 blur-2xl"></div>
+
+            <div class="relative z-10 w-12 h-12 rounded-full bg-white/15 border border-skyLight/40 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+              <svg class="w-6 h-6 text-skyLight ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5.14v14l11-7-11-7z" />
+              </svg>
+            </div>
+            <p class="relative z-10 font-display text-sm sm:text-base text-white">
+              선거 홍보 영상이 들어갈 공간입니다
+            </p>
+            <p class="relative z-10 text-[11px] text-skySoft/80 mt-1">
+              터치하여 홍보 영상(.mp4, .mov)을 바로 미리보기할 수 있어요
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-2.5 px-1 flex items-center justify-between text-[11px] text-muted">
+          <span>CAMPAIGN VIDEO (16:9)</span>
+          <button type="button" id="quick-video-upload-trigger" class="font-semibold text-cerulean underline underline-offset-2">
+            영상 넣기
+          </button>
+        </div>
+      </div>
+      <input type="file" id="direct-video-input" accept="video/*" class="hidden" />
+    </section>
+
+    <!-- 5. 솔직한 팩트체크 Q&A -->
+    <section id="faq" class="px-5 py-10 bg-navy text-white reveal">
+      <div class="mb-5">
+        <span class="text-[11px] font-bold tracking-widest text-skyLight uppercase">03 / FACT CHECK Q&amp;A</span>
+        <h2 class="font-display text-2xl mt-1">솔직하게 답해드립니다</h2>
+        <p class="text-xs text-skySoft/75 mt-1">유권자 여러분이 속으로 가장 궁금해할 질문 3가지를 모았습니다.</p>
+      </div>
+
+      <div class="space-y-2.5" id="faq-list">
+        <!-- FAQ 1 -->
+        <div class="accordion-item bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-[13.5px] font-bold leading-snug">
+              <span class="text-skyLight mr-1.5">Q.</span>안전신문고·분실물 센터 웹사이트, 진짜 직접 만들 수 있나요?
+            </span>
+            <svg class="accordion-icon w-4 h-4 text-skySoft/70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-4 pb-4 pt-2 text-xs text-skySoft/90 leading-relaxed border-t border-white/10">
+                <span class="font-bold text-aqua">A.</span> 네, 자신 있습니다! 지금 보고 계신 이 선거 홍보 웹사이트도 직접 기획하고 제작했습니다. 당선 즉시 공릉중 학생 누구나 QR로 편하게 접속해 시설 제보와 분실물 조회를 할 수 있는 전용 사이트를 구축해 오픈하겠습니다.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="accordion-item bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-[13.5px] font-bold leading-snug">
+              <span class="text-skyLight mr-1.5">Q.</span>e스포츠 대회나 시험기간 자습실, 선생님들과 조율이 될까요?
+            </span>
+            <svg class="accordion-icon w-4 h-4 text-skySoft/70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-4 pb-4 pt-2 text-xs text-skySoft/90 leading-relaxed border-t border-white/10">
+                <span class="font-bold text-aqua">A.</span> 현재 2학년 전교학생부회장으로 활동하며 행사 기획과 선생님 협의 과정을 직접 경험했습니다. 수업에 지장이 없는 시간대와 안전한 운영 규칙을 담은 구체적인 기획서를 작성해, 담당 선생님들과 정식으로 협의하여 실현하겠습니다.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="accordion-item bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
+          <button type="button" class="accordion-trigger w-full px-4 py-4 text-left flex items-center justify-between gap-3">
+            <span class="text-[13.5px] font-bold leading-snug">
+              <span class="text-skyLight mr-1.5">Q.</span>공릉중 기네스북, 누구나 쉽게 도전하고 공정하게 인정받을 수 있나요?
+            </span>
+            <svg class="accordion-icon w-4 h-4 text-skySoft/70 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-4 pb-4 pt-2 text-xs text-skySoft/90 leading-relaxed border-t border-white/10">
+                <span class="font-bold text-aqua">A.</span> 네, 물론입니다! 특별한 재능이 없어도 줄넘기, 암기왕, 펜 돌리기 등 친근하고 다양한 분야를 열어둘 예정입니다. 학생회 입회하에 현장 측정이나 영상으로 공정하게 검증해 인증하고, 교내 게시판과 온라인에 공식 기록을 남겨드리겠습니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 출마의 다짐 (진정성 있는 편지 섹션) -->
+    <section id="letter" class="px-5 py-11 reveal">
+      <div class="mb-5">
+        <span class="text-[11px] font-bold tracking-widest text-teal uppercase">04 / COMMITMENT</span>
+        <h2 class="font-display text-2xl text-navy mt-1">출마의 다짐</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-line shadow-sm relative overflow-hidden">
+        <!-- 상단 블루·청록 포인트 바 -->
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-navy via-royal to-teal"></div>
+
+        <p class="text-xs font-bold text-cerulean mb-4">공릉중학교 친구들, 그리고 선후배 여러분께.</p>
+
+        <div class="space-y-3.5 text-[14px] leading-[1.78] text-ink break-keep">
+          <p>
+            안녕하세요! 이번 전교학생회장 선거에 출마한 <strong class="text-navy font-bold letter-name">김유빈</strong>입니다.
+          </p>
+          <p>
+            솔직히 우리 학교생활을 돌아보면 "아, 이거 조금만 바뀌면 훨씬 좋을 텐데" 하고 느끼는 순간들이 참 많잖아요. 그런데 막상 선거가 끝나면 거창했던 공약들은 흐지부지되고, 바뀌는 건 없다는 실망감을 느낀 적도 있을 거예요.
+          </p>
+          <p>
+            그래서 저는 <strong class="text-navy underline decoration-skyLight decoration-2 underline-offset-4">지키지 못할 무리한 약속 대신, 당장 내일부터 학교를 조금씩 즐겁게 바꿀 수 있는 공약</strong>만 골랐습니다.
+          </p>
+          <p>
+            전교학생회장은 혼자 빛나는 자리가 아니라, 여러분의 목소리를 가장 먼저 듣고 선생님과 학생 사이를 잇는 다리라고 생각합니다. 저에게 한 표를 맡겨주신다면, 1년 뒤 "그래도 올해 공릉중 진짜 재밌었다!"는 말이 나오도록 발로 뛰겠습니다.
+          </p>
+        </div>
+
+        <!-- 서명 영역 -->
+        <div class="mt-6 pt-5 border-t border-dashed border-line flex items-end justify-between">
+          <div>
+            <span class="text-[11px] text-muted block">2026 공릉중학교 전교학생회장 후보</span>
+            <span id="letter-badge-text" class="text-xs font-bold text-navy">기호 4번 드림</span>
+          </div>
+          <div class="text-right">
+            <span id="letter-signature" class="signature-text text-xl text-navy border-b-2 border-royal pb-0.5">김유빈</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer class="px-5 pt-6 pb-10 text-center border-t border-line text-[11px] text-muted">
+      <p class="font-bold text-navy mb-1" id="footer-title">2026 공릉중학교 전교학생회장 선거 기호 4번 김유빈</p>
+      <p>본 페이지는 선거 홍보용 QR 랜딩페이지입니다.</p>
+    </footer>
+
+  </div>
+
+  <!-- 8. 하단 고정 플로팅 액션 바 -->
+  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-[456px] z-40">
+    <div class="bg-navy/95 backdrop-blur-md text-white rounded-2xl p-2 shadow-xl border border-white/10 flex items-center justify-between gap-1.5">
+      <a
+        href="#pledges"
+        class="flex-1 py-2.5 rounded-xl text-center text-xs font-bold hover:bg-white/10 transition flex items-center justify-center gap-1"
+      >
+        <span>📋</span> 공약 보기
+      </a>
+      <button
+        type="button"
+        id="floating-cheer-btn"
+        class="flex-1 py-2.5 rounded-xl bg-royal text-white text-xs font-bold hover:bg-cerulean active:scale-95 transition flex items-center justify-center gap-1"
+      >
+        <span>💙</span> 응원하기
+      </button>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-skyLight/30 opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px] whitespace-nowrap">
+    알림 메시지
+  </div>
+
+  <script>
+    /**
+     * 1. 핵심 공약 데이터 (제출한 공식 순서 1~4, 자연스러운 설명)
+     */
+    const pledgesData = [
+      {
+        id: '01',
+        category: 'smart',
+        categoryLabel: '스마트·학습',
+        badgeColor: 'bg-navy text-white',
+        accentBorder: 'border-l-navy',
+        tag: '📚 시험 기간 집중 공간',
+        title: "시험 기간 '학생회실 자습실(공릉 스터디카페)' 운영",
+        summary: '전교생 누구나 조용히 집중할 수 있는 열린 학습 공간 개방',
+        detail: '넓은 학생회실을 학생회만의 공간으로 두지 않고, 시험 기간에 <strong class="text-navy font-bold">전교생 누구나 이용할 수 있는 열린 공간으로 개방</strong>합니다. 교실의 어수선한 분위기에서 벗어나 <strong class="text-royal font-bold">스터디카페처럼 조용히 집중할 수 있는 학습 환경</strong>을 만드는 공약입니다.'
+      },
+      {
+        id: '02',
+        category: 'fun',
+        categoryLabel: '재미·참여',
+        badgeColor: 'bg-royal text-white',
+        accentBorder: 'border-l-royal',
+        tag: '🏆 재능·특기 기록 인증',
+        title: "우리 학교만의 기록, '공릉중 기네스북' 운영",
+        summary: '다양한 재능을 뽐내고 기록 달성자에게 상장을 수여하는 프로젝트',
+        detail: '학업이나 운동이 아니어도 학생들이 가진 <strong class="text-navy font-bold">다양한 재능과 특기를 마음껏 뽐내는 기록 프로젝트</strong>입니다. <strong class="text-royal font-bold">기록 달성자에게 상장을 수여</strong>해 학교생활 속에서 자부심과 즐거운 추억을 쌓는 데 초점을 맞췄습니다.'
+      },
+      {
+        id: '03',
+        category: 'smart',
+        categoryLabel: '스마트·학습',
+        badgeColor: 'bg-navy text-white',
+        accentBorder: 'border-l-navy',
+        tag: '💻 후보자 직접 개발·운영',
+        title: "'공릉중 스마트 분실물 센터 및 안전신문고' 웹사이트 개발",
+        summary: '분실물 찾기 시스템과 위험·불편 시설 빠른 제보 전용 사이트',
+        detail: '교내에서 물건을 잃어버렸을 때 <strong class="text-navy font-bold">쉽게 찾을 수 있는 전용 시스템</strong>이자, 학교 시설 중 위험하거나 불편한 곳을 <strong class="text-teal font-bold">빠르게 제보해 해결로 잇는 소통 창구</strong>입니다. 직접 웹사이트를 제작해 본 경험을 살려 QR 한 번으로 바로 쓰게 만듭니다.'
+      },
+      {
+        id: '04',
+        category: 'fun',
+        categoryLabel: '재미·참여',
+        badgeColor: 'bg-royal text-white',
+        accentBorder: 'border-l-royal',
+        tag: '🎮 모두가 함께하는 축제',
+        title: "교내 E스포츠 및 이색 예능 대회 개최",
+        summary: 'E스포츠, 릴스 챌린지, 예능 게임 등 다채로운 종목의 참여형 대회',
+        detail: '기존의 체육 행사에서 벗어나 <strong class="text-royal font-bold">E스포츠, 릴스 챌린지, 예능 게임 등 다채로운 종목</strong>을 준비한 참여형 축제입니다. 운동을 즐기지 않는 학생들도 <strong class="text-navy font-bold">소외되지 않고 함께 어울리며 추억을 만드는 시간</strong>을 목표로 합니다.'
+      }
+    ];
+
+    /**
+     * 2. 토스트 알림 유틸리티
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-[-10px]');
+      }, 2200);
+    }
+
+    /**
+     * 3. 아코디언 바인딩 (공약 리스트 & Q&A 공통)
+     */
+    function bindAccordions(container = document) {
+      const triggers = container.querySelectorAll('.accordion-trigger');
+      triggers.forEach((trigger) => {
+        if (trigger.dataset.bound === 'true') return;
+        trigger.dataset.bound = 'true';
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          if (!item) return;
+          item.classList.toggle('open');
+        });
+      });
+    }
+
+    /**
+     * 4. 핵심 공약 렌더링 & 카테고리 필터
+     */
+    function renderPledges(filter = 'all') {
+      const listEl = document.getElementById('pledge-list');
+      if (!listEl) return;
+
+      const filtered = filter === 'all'
+        ? pledgesData
+        : pledgesData.filter((p) => p.category === filter);
+
+      listEl.innerHTML = filtered.map((pledge, idx) => `
+        <div class="accordion-item interactive-card bg-white rounded-2xl border border-line shadow-sm overflow-hidden ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="accordion-trigger w-full p-4 text-left flex items-start justify-between gap-3">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
+                <span class="px-2 py-0.5 rounded-md ${pledge.badgeColor} font-display text-[11px]">${pledge.id}</span>
+                <span class="px-2 py-0.5 rounded-full bg-mist border border-line text-[10px] font-bold text-muted">${pledge.categoryLabel}</span>
+                <span class="text-[10px] font-bold text-cerulean">${pledge.tag}</span>
+              </div>
+              <h3 class="font-bold text-[15px] text-navy leading-snug break-keep">${pledge.title}</h3>
+              <p class="text-xs text-muted mt-1 leading-relaxed break-keep">${pledge.summary}</p>
+            </div>
+            <svg class="accordion-icon w-5 h-5 text-muted shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-4 pb-4 pt-3 border-t border-line/80 bg-mist/60">
+                <div class="rounded-xl bg-white p-3.5 border border-line/80 border-l-4 ${pledge.accentBorder} shadow-sm">
+                  <p class="text-[13px] leading-[1.75] text-ink break-keep">${pledge.detail}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      bindAccordions(listEl);
+    }
+
+    function initPledgeFilters() {
+      const filterBtns = document.querySelectorAll('#pledge-filters .filter-btn');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach((b) => {
+            b.classList.remove('active', 'bg-navy', 'text-white', 'font-bold');
+            b.classList.add('bg-white', 'text-muted', 'border', 'border-line', 'font-semibold');
+          });
+          btn.classList.remove('bg-white', 'text-muted', 'border', 'border-line', 'font-semibold');
+          btn.classList.add('active', 'bg-navy', 'text-white', 'font-bold');
+          renderPledges(btn.dataset.filter || 'all');
+        });
+      });
+    }
+
+    /**
+     * 5. 스크롤 리빌 애니메이션 & 상단 진행률 바
+     */
+    function initScrollEffects() {
+      const progressBar = document.getElementById('reading-progress-bar');
+      const updateProgress = () => {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        progressBar.style.width = `${percent}%`;
+      };
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+    }
+
+    /**
+     * 6. 선거 홍보 영상 미리보기 업로드
+     */
+    function initVideoUpload() {
+      const videoFrame = document.getElementById('video-frame');
+      const quickTrigger = document.getElementById('quick-video-upload-trigger');
+      const videoInput = document.getElementById('direct-video-input');
+      const videoPlayer = document.getElementById('campaign-video-player');
+      const videoPlaceholder = document.getElementById('video-placeholder');
+      let currentObjectUrl = null;
+
+      const openPicker = () => videoInput && videoInput.click();
+
+      if (videoFrame) {
+        videoFrame.addEventListener('click', (e) => {
+          if (!videoPlayer.classList.contains('hidden') && e.target === videoPlayer) return;
+          openPicker();
+        });
+      }
+      if (quickTrigger) {
+        quickTrigger.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openPicker();
+        });
+      }
+      if (videoInput) {
+        videoInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+          currentObjectUrl = URL.createObjectURL(file);
+          videoPlayer.src = currentObjectUrl;
+          videoPlayer.classList.remove('hidden');
+          videoPlaceholder.classList.add('hidden');
+          showToast('홍보 영상이 적용되었습니다!');
+        });
+      }
+    }
+
+    /**
+     * 7. 하단 플로팅 바: 응원하기 파티클 & 링크 복사
+     */
+    function spawnCheerParticles(x, y) {
+      const icons = ['💙', '✨', '🩵', '🎉', '👍'];
+      const colors = ['#0070F3', '#38BDF8', '#0D9488', '#06B6D4'];
+      for (let i = 0; i < 8; i++) {
+        const el = document.createElement('span');
+        el.className = 'cheer-particle';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        el.style.color = colors[Math.floor(Math.random() * colors.length)];
+        el.style.setProperty('--tx', `${(Math.random() - 0.5) * 110}px`);
+        el.style.setProperty('--rot', `${(Math.random() - 0.5) * 50}deg`);
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 950);
+      }
+    }
+
+    function initFloatingActions() {
+      const cheerBtn = document.getElementById('floating-cheer-btn');
+      if (cheerBtn) {
+        cheerBtn.addEventListener('click', (e) => {
+          const rect = cheerBtn.getBoundingClientRect();
+          const cx = e.clientX || rect.left + rect.width / 2;
+          const cy = e.clientY || rect.top;
+          spawnCheerParticles(cx, cy);
+          showToast('든든한 응원 감사합니다!');
+        });
+      }
+    }
+
+    // 페이지 로드 시 전체 초기화
+    document.addEventListener('DOMContentLoaded', () => {
+      renderPledges('all');
+      initPledgeFilters();
+      bindAccordions(document.getElementById('faq-list'));
+      initScrollEffects();
+      initVideoUpload();
+      initFloatingActions();
+    });
+  </script>
+</body>
+</html>
