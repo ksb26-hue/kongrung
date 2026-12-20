@@ -310,9 +310,9 @@
             <!-- 업로드된 실제 포스터 이미지 -->
             <img
               id="poster-preview-img"
-              src=""
+              src="poster_2.jpg"
               alt="선거 포스터"
-              class="hidden w-full h-full object-contain bg-navy"
+              class="w-full h-full object-contain bg-navy"
             />
 
             <!-- 기본 상태: 딥 오션 네이비 & 청록·스카이 그래픽 포스터 목업 -->
@@ -757,7 +757,9 @@
     </div>
   </div>
 
-  <audio id="bgm" src="bgm.wav" loop preload="auto"></audio>
+  <audio id="bgm" preload="auto" loop>
+    <source src="bgm.wav" type="audio/wav">
+  </audio>
 
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-skyLight/30 opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px] whitespace-nowrap">
