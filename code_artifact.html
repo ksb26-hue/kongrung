@@ -1002,31 +1002,21 @@
     /**
      * 배경음악: 자동 재생을 시도하고, 브라우저가 막으면 첫 터치/클릭에 재생합니다.
      */
-    function initBgm() {
-        const audio = document.getElementById('bgm');
-        const btn = document.getElementById('bgm-toggle');
-        if (!audio) return;
+     function initBgm() {
+      const audio = document.getElementById('bgm');
+      const btn = document.getElementById('bgm-toggle');
+      if (!audio) return;
 
-        audio.volume = 0.55;
-        audio.preload = 'auto';
+      audio.volume = 0.55;
+      let userPaused = false;
 
-        let userPaused = false;
-
-        function setUi(playing) {
-            if (!btn) return;
-            const icon = btn.querySelector('span[aria-hidden="true"]');
-            btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-            btn.setAttribute('aria-label', playing ? '배경음악 끄기' : '배경음악 켜기');
-            if (icon) icon.textContent = playing ? '🎵' : '🔇';
-        }
-
-        // 페이지 진입 시 자동 재생 시도
-        audio.play().then(() => {
-            setUi(true);
-        }).catch(() => {
-            setUi(false);
-        });
-    }
+      function setUi(playing) {
+        if (!btn) return;
+        const icon = btn.querySelector('span[aria-hidden="true"]');
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.setAttribute('aria-label', playing ? '배경음악 끄기' : '배경음악 켜기');
+        if (icon) icon.textContent = playing ? '🎵' : '🔇';
+      }
 
       function tryPlay() {
         const pending = audio.play();
