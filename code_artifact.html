@@ -232,6 +232,7 @@
       letter-spacing: 0.14em;
     }
   </style>
+  <link rel="preload" href="bgm.mp3" as="audio" type="audio/mpeg">
 </head>
 <body>
 
@@ -757,8 +758,8 @@
     </div>
   </div>
 
-  <audio id="bgm" loop preload="auto">
-    <source src="bgm.mp3" type="audio/mpeg">
+  <audio id="bgm" autoplay loop preload="auto">
+      <source src="bgm.mp3" type="audio/mpeg">
   </audio>
 
   <!-- 토스트 알림 -->
