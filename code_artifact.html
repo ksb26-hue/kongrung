@@ -251,6 +251,16 @@
           공릉중 전교학생회장 선거
         </span>
       </div>
+      <button
+        type="button"
+        id="bgm-toggle"
+        aria-pressed="false"
+        aria-label="배경음악 켜기"
+        class="shrink-0 ml-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border border-line bg-white text-[11px] font-bold text-navy hover:border-skyLight active:scale-95 transition"
+      >
+        <span aria-hidden="true">🔇</span>
+        <span>음악</span>
+      </button>
     </header>
 
     <!-- 2. 히어로 섹션 (매거진 커버 스타일 & 포스터) -->
@@ -747,6 +757,8 @@
     </div>
   </div>
 
+  <audio id="bgm" src="bgm.wav" loop preload="auto"></audio>
+
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-skyLight/30 opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px] whitespace-nowrap">
     알림 메시지
@@ -985,6 +997,63 @@
       }
     }
 
+    /**
+     * 배경음악: 자동 재생을 시도하고, 브라우저가 막으면 첫 터치/클릭에 재생합니다.
+     */
+    function initBgm() {
+      const audio = document.getElementById('bgm');
+      const btn = document.getElementById('bgm-toggle');
+      if (!audio) return;
+
+      audio.volume = 0.55;
+      let userPaused = false;
+
+      function setUi(playing) {
+        if (!btn) return;
+        const icon = btn.querySelector('span[aria-hidden="true"]');
+        btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+        btn.setAttribute('aria-label', playing ? '배경음악 끄기' : '배경음악 켜기');
+        if (icon) icon.textContent = playing ? '🎵' : '🔇';
+      }
+
+      function tryPlay() {
+        const pending = audio.play();
+        if (pending && typeof pending.then === 'function') {
+          return pending.then(() => {
+            setUi(true);
+            return true;
+          }).catch(() => {
+            setUi(false);
+            return false;
+          });
+        }
+        setUi(!audio.paused);
+        return Promise.resolve(!audio.paused);
+      }
+
+      function unlock() {
+        if (userPaused || !audio.paused) return;
+        tryPlay();
+      }
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          if (audio.paused) {
+            userPaused = false;
+            tryPlay();
+          } else {
+            userPaused = true;
+            audio.pause();
+            setUi(false);
+          }
+        });
+      }
+
+      document.addEventListener('pointerdown', unlock);
+      document.addEventListener('keydown', unlock);
+      tryPlay();
+    }
+
     function initFloatingActions() {
       const cheerBtn = document.getElementById('floating-cheer-btn');
       if (cheerBtn) {
@@ -1006,6 +1075,7 @@
       initScrollEffects();
       initVideoUpload();
       initFloatingActions();
+      initBgm();
     });
   </script>
 </body>
