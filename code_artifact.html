@@ -217,6 +217,87 @@
       animation: floatUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
+    /* 핵심 공약 섹션: 적색 톤으로 강조 */
+    #pledges {
+      background:
+        linear-gradient(180deg, #FFF8F7 0%, #FDF1F1 48%, #FFF7F6 100%);
+      border-top: 1px solid #F3D6D8;
+      border-bottom: 1px solid #F3D6D8;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+    #pledges .pledge-eyebrow {
+      color: #B3374B;
+    }
+    #pledges h2 {
+      color: #3A1720;
+    }
+    #pledges .filter-btn.active {
+      background-color: #A92F43;
+      color: #fff;
+      border-color: #A92F43;
+      box-shadow: 0 6px 14px -6px rgba(169, 47, 67, 0.55);
+    }
+    #pledges .filter-btn:not(.active) {
+      border-color: #EBCFD2;
+      color: #7A5560;
+      background-color: #fff;
+    }
+    #pledges .filter-btn:not(.active):hover {
+      border-color: #D99AA4;
+      color: #A92F43;
+    }
+    #pledges #pledge-list .accordion-item {
+      border-color: #EED2D5;
+      box-shadow: 0 6px 18px -12px rgba(145, 36, 55, 0.35);
+    }
+    #pledges #pledge-list .accordion-item.open {
+      border-color: #D9909B;
+      box-shadow: 0 10px 24px -12px rgba(169, 47, 67, 0.38);
+    }
+    #pledges #pledge-list .interactive-card:hover,
+    #pledges #pledge-list .interactive-card:active {
+      box-shadow: 0 12px 26px -8px rgba(169, 47, 67, 0.22), 0 0 0 1px rgba(190, 75, 94, 0.28);
+      border-color: #D88D99;
+    }
+    #pledges .pledge-badge-deep {
+      background-color: #6E2332;
+      color: #fff;
+    }
+    #pledges .pledge-badge-red {
+      background-color: #B3374B;
+      color: #fff;
+    }
+    #pledges .pledge-category {
+      background-color: #FFF1F2;
+      border-color: #F0CDD2;
+      color: #8E4150;
+    }
+    #pledges .pledge-tag {
+      color: #B3374B;
+    }
+    #pledges h3 {
+      color: #3A1720;
+    }
+    #pledges .accordion-icon {
+      color: #B06A76;
+    }
+    #pledges .pledge-detail-wrap {
+      background-color: #FFF4F4;
+      border-top-color: #F0D2D5;
+    }
+    #pledges .pledge-detail-card {
+      border-color: #EFD3D6;
+    }
+    #pledges .pledge-accent-deep {
+      border-left-color: #6E2332;
+    }
+    #pledges .pledge-accent-red {
+      border-left-color: #B3374B;
+    }
+    #pledges .pledge-detail-card strong {
+      color: #A92F43;
+    }
+
     /* 커스텀 스크롤바 숨김 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -547,7 +628,7 @@
     <!-- 4. 핵심 공약 섹션 (카테고리 필터 + 3단계 상세 아코디언) -->
     <section id="pledges" class="px-5 py-11 reveal">
       <div class="mb-5">
-        <span class="text-[11px] font-bold tracking-widest text-royal uppercase">02 / CORE PLEDGES</span>
+        <span class="pledge-eyebrow text-[11px] font-bold tracking-widest uppercase">02 / CORE PLEDGES</span>
         <h2 class="font-display text-2xl text-navy mt-1">
           지킬 수 있는 약속만<br />담았습니다
         </h2>
@@ -776,8 +857,8 @@
         id: '01',
         category: 'smart',
         categoryLabel: '스마트·학습',
-        badgeColor: 'bg-navy text-white',
-        accentBorder: 'border-l-navy',
+        badgeColor: 'pledge-badge-deep',
+        accentBorder: 'pledge-accent-deep',
         tag: '📚 시험 기간 집중 공간',
         title: "시험 기간 '학생회실 자습실(공릉 스터디카페)' 운영",
         summary: '전교생 누구나 조용히 집중할 수 있는 열린 학습 공간 개방',
@@ -787,8 +868,8 @@
         id: '02',
         category: 'fun',
         categoryLabel: '재미·참여',
-        badgeColor: 'bg-royal text-white',
-        accentBorder: 'border-l-royal',
+        badgeColor: 'pledge-badge-red',
+        accentBorder: 'pledge-accent-red',
         tag: '🏆 재능·특기 기록 인증',
         title: "우리 학교만의 기록, '공릉중 기네스북' 운영",
         summary: '다양한 재능을 뽐내고 기록 달성자에게 상장을 수여하는 프로젝트',
@@ -798,8 +879,8 @@
         id: '03',
         category: 'smart',
         categoryLabel: '스마트·학습',
-        badgeColor: 'bg-navy text-white',
-        accentBorder: 'border-l-navy',
+        badgeColor: 'pledge-badge-deep',
+        accentBorder: 'pledge-accent-deep',
         tag: '💻 후보자 직접 개발·운영',
         title: "'공릉중 스마트 분실물 센터 및 안전신문고' 웹사이트 개발",
         summary: '분실물 찾기 시스템과 위험·불편 시설 빠른 제보 전용 사이트',
@@ -809,8 +890,8 @@
         id: '04',
         category: 'fun',
         categoryLabel: '재미·참여',
-        badgeColor: 'bg-royal text-white',
-        accentBorder: 'border-l-royal',
+        badgeColor: 'pledge-badge-red',
+        accentBorder: 'pledge-accent-red',
         tag: '🎮 모두가 함께하는 축제',
         title: "교내 E스포츠 및 이색 예능 대회 개최",
         summary: 'E스포츠, 릴스 챌린지, 예능 게임 등 다채로운 종목의 참여형 대회',
@@ -868,8 +949,8 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
                 <span class="px-2 py-0.5 rounded-md ${pledge.badgeColor} font-display text-[11px]">${pledge.id}</span>
-                <span class="px-2 py-0.5 rounded-full bg-mist border border-line text-[10px] font-bold text-muted">${pledge.categoryLabel}</span>
-                <span class="text-[10px] font-bold text-cerulean">${pledge.tag}</span>
+                <span class="pledge-category px-2 py-0.5 rounded-full border text-[10px] font-bold">${pledge.categoryLabel}</span>
+                <span class="pledge-tag text-[10px] font-bold">${pledge.tag}</span>
               </div>
               <h3 class="font-bold text-[15px] text-navy leading-snug break-keep">${pledge.title}</h3>
               <p class="text-xs text-muted mt-1 leading-relaxed break-keep">${pledge.summary}</p>
@@ -881,8 +962,8 @@
 
           <div class="accordion-content">
             <div class="accordion-inner">
-              <div class="px-4 pb-4 pt-3 border-t border-line/80 bg-mist/60">
-                <div class="rounded-xl bg-white p-3.5 border border-line/80 border-l-4 ${pledge.accentBorder} shadow-sm">
+              <div class="pledge-detail-wrap px-4 pb-4 pt-3 border-t">
+                <div class="pledge-detail-card rounded-xl bg-white p-3.5 border border-l-4 ${pledge.accentBorder} shadow-sm">
                   <p class="text-[13px] leading-[1.75] text-ink break-keep">${pledge.detail}</p>
                 </div>
               </div>
@@ -1001,15 +1082,38 @@
     }
 
     /**
-     * 배경음악: 자동 재생을 시도하고, 브라우저가 막으면 첫 터치/클릭에 재생합니다.
+     * 배경음악: 진입 직후에는 브라우저 자동재생 정책으로 소리가 막힐 수 있습니다.
+     * 페이지를 터치하거나 스크롤하는 순간부터 배경음악을 재생합니다.
      */
-     function initBgm() {
+    function initBgm() {
       const audio = document.getElementById('bgm');
       const btn = document.getElementById('bgm-toggle');
       if (!audio) return;
 
       audio.volume = 0.55;
+      audio.loop = true;
       let userPaused = false;
+      let interacted = false;
+      let listening = true;
+
+      const unlockEvents = [
+        'pointerdown',
+        'pointerup',
+        'touchstart',
+        'touchmove',
+        'touchend',
+        'mousedown',
+        'mouseup',
+        'click',
+        'keydown',
+        'wheel',
+        'scroll'
+      ];
+      const listenerOptions = { capture: true, passive: true };
+
+      function isAudible() {
+        return !audio.paused && !audio.muted;
+      }
 
       function setUi(playing) {
         if (!btn) return;
@@ -1019,42 +1123,124 @@
         if (icon) icon.textContent = playing ? '🎵' : '🔇';
       }
 
-      function tryPlay() {
-        const pending = audio.play();
-        if (pending && typeof pending.then === 'function') {
-          return pending.then(() => {
-            setUi(true);
-            return true;
-          }).catch(() => {
-            setUi(false);
-            return false;
-          });
-        }
-        setUi(!audio.paused);
-        return Promise.resolve(!audio.paused);
+      function isToggleTarget(event) {
+        return !!(btn && event && event.target && event.target.nodeType === 1 && btn.contains(event.target));
       }
 
-      function unlock() {
-        if (userPaused || !audio.paused) return;
-        tryPlay();
+      function removeUnlockListeners() {
+        if (!listening) return;
+        listening = false;
+        unlockEvents.forEach((name) => {
+          window.removeEventListener(name, unlock, listenerOptions);
+          document.removeEventListener(name, unlock, listenerOptions);
+        });
+      }
+
+      function markPlaying() {
+        const audible = isAudible();
+        setUi(audible);
+        if (audible) removeUnlockListeners();
+        return audible;
+      }
+
+      function playAudible() {
+        audio.muted = false;
+        let pending;
+        try {
+          pending = audio.play();
+        } catch (err) {
+          setUi(false);
+          return;
+        }
+        if (pending && typeof pending.then === 'function') {
+          pending.then(markPlaying).catch(() => {
+            setUi(isAudible());
+          });
+          return;
+        }
+        markPlaying();
+      }
+
+      function unlock(event) {
+        if (userPaused || isAudible()) {
+          if (isAudible()) removeUnlockListeners();
+          return;
+        }
+        if (isToggleTarget(event)) return;
+        interacted = true;
+        playAudible();
       }
 
       if (btn) {
         btn.addEventListener('click', () => {
-          if (audio.paused) {
-            userPaused = false;
-            tryPlay();
-          } else {
+          if (isAudible()) {
             userPaused = true;
             audio.pause();
             setUi(false);
+          } else {
+            userPaused = false;
+            interacted = true;
+            playAudible();
           }
         });
       }
 
-      document.addEventListener('pointerdown', unlock);
-      document.addEventListener('keydown', unlock);
-      tryPlay();
+      unlockEvents.forEach((name) => {
+        window.addEventListener(name, unlock, listenerOptions);
+        document.addEventListener(name, unlock, listenerOptions);
+      });
+
+      audio.addEventListener('play', () => setUi(isAudible()));
+      audio.addEventListener('pause', () => setUi(false));
+      audio.addEventListener('volumechange', () => setUi(isAudible()));
+
+      // 음소거 자동재생은 브라우저가 허용하는 경우가 많습니다.
+      // 소리가 꺼진 채로 미리 재생해 두고, 첫 터치나 스크롤에서 음소거를 해제합니다.
+      audio.muted = true;
+      let initial;
+      try {
+        initial = audio.play();
+      } catch (err) {
+        initial = null;
+      }
+
+      const afterInitial = () => {
+        if (interacted || userPaused) return;
+        audio.muted = false;
+        let audibleAttempt;
+        try {
+          audibleAttempt = audio.play();
+        } catch (err) {
+          if (!audio.paused) audio.muted = true;
+          setUi(false);
+          return;
+        }
+        if (audibleAttempt && typeof audibleAttempt.then === 'function') {
+          audibleAttempt.then(() => {
+            if (!interacted && !userPaused && !audio.muted) markPlaying();
+          }).catch(() => {
+            if (interacted || userPaused) return;
+            if (!audio.paused) {
+              audio.muted = true;
+              audio.play().catch(() => {});
+            }
+            setUi(false);
+          });
+        } else {
+          markPlaying();
+        }
+      };
+
+      if (initial && typeof initial.then === 'function') {
+        initial.then(afterInitial).catch(() => {
+          if (!interacted) audio.muted = false;
+          setUi(false);
+        });
+      } else {
+        afterInitial();
+      }
+
+      setUi(false);
     }
 
     function initFloatingActions() {
