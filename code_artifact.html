@@ -1243,6 +1243,141 @@
       setUi(false);
     }
 
+    /**
+     * 응원하기 버튼의 재미있는 "띵용" 효과음
+     */
+    let cheerAudioCtx = null;
+
+    function playCheerSound() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+
+      try {
+        if (!cheerAudioCtx) cheerAudioCtx = new AudioCtx();
+        if (cheerAudioCtx.state === 'suspended') cheerAudioCtx.resume();
+
+        const ctx = cheerAudioCtx;
+        const now = ctx.currentTime + 0.01;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.28, now);
+        master.connect(ctx.destination);
+
+        // 띵: 맑은 종소리
+        [
+          { freq: 1568, level: 0.75, decay: 0.32 },
+          { freq: 2349, level: 0.28, decay: 0.22 },
+          { freq: 3136, level: 0.12, decay: 0.16 }
+        ].forEach(({ freq, level, decay }) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(level, now + 0.008);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + decay);
+          osc.connect(gain);
+          gain.connect(master);
+          osc.start(now);
+          osc.stop(now + decay + 0.02);
+        });
+
+        // 용: 통통 튀는 스프링 소리
+        const boingStart = now + 0.09;
+        const boingEnd = boingStart + 0.55;
+        const boing = ctx.createOscillator();
+        const boingGain = ctx.createGain();
+        const wobble = ctx.createOscillator();
+        const wobbleDepth = ctx.createGain();
+
+        boing.type = 'triangle';
+        boing.frequency.setValueAtTime(620, boingStart);
+        boing.frequency.exponentialRampToValueAtTime(210, boingStart + 0.16);
+        boing.frequency.exponentialRampToValueAtTime(390, boingStart + 0.30);
+        boing.frequency.exponentialRampToValueAtTime(250, boingStart + 0.44);
+        boing.frequency.exponentialRampToValueAtTime(310, boingEnd);
+
+        wobble.type = 'sine';
+        wobble.frequency.setValueAtTime(18, boingStart);
+        wobble.frequency.exponentialRampToValueAtTime(7, boingEnd);
+        wobbleDepth.gain.setValueAtTime(55, boingStart);
+        wobbleDepth.gain.exponentialRampToValueAtTime(4, boingEnd);
+        wobble.connect(wobbleDepth);
+        wobbleDepth.connect(boing.frequency);
+
+        boingGain.gain.setValueAtTime(0.0001, boingStart);
+        boingGain.gain.exponentialRampToValueAtTime(0.85, boingStart + 0.025);
+        boingGain.gain.exponentialRampToValueAtTime(0.0001, boingEnd);
+
+        boing.connect(boingGain);
+        boingGain.connect(master);
+        boing.start(boingStart);
+        wobble.start(boingStart);
+        boing.stop(boingEnd + 0.02);
+        wobble.stop(boingEnd + 0.02);
+      } catch (err) {
+        // 효과음을 재생할 수 없는 환경에서는 응원 효과만 유지합니다.
+      }
+    }
+
+    /**
+     * "든든한 응원 감사합니다!" 안내를 한국어 음성으로 읽습니다.
+     */
+    function pickKoreanVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = (window.speechSynthesis.getVoices() || [])
+        .filter((voice) => /^ko([-_]|$)/i.test(voice.lang));
+      if (!voices.length) return null;
+
+      // 기기에 있는 한국어 음성 중 여성 목소리를 우선 선택합니다.
+      const femaleNames = /heami|sunhi|sun-hi|yuna|sora|female|woman|girl|여성|여자|어린이|child|kid/i;
+      const maleNames = /injoon|in-joon|minsu|male|man|남성|남자/i;
+
+      const ranked = voices
+        .map((voice) => {
+          const name = `${voice.name} ${voice.voiceURI || ''}`;
+          let score = 0;
+          if (femaleNames.test(name)) score += 3;
+          if (/child|kid|girl|어린이/i.test(name)) score += 2;
+          if (maleNames.test(name)) score -= 4;
+          if (voice.localService) score += 1;
+          return { voice, score };
+        })
+        .sort((a, b) => b.score - a.score);
+
+      return ranked[0].voice;
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.speechSynthesis.addEventListener('voiceschanged', () => {
+        window.speechSynthesis.getVoices();
+      });
+    }
+
+    function speakCheerThanks() {
+      if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
+
+      try {
+        const synth = window.speechSynthesis;
+        synth.cancel();
+
+        const utterance = new SpeechSynthesisUtterance('든든한 응원 감사합니다!');
+        utterance.lang = 'ko-KR';
+        // 어린 여학생처럼 밝고 높은 톤으로 읽습니다.
+        utterance.rate = 1.05;
+        utterance.pitch = 1.65;
+        utterance.volume = 1;
+
+        const koreanVoice = pickKoreanVoice();
+        if (koreanVoice) utterance.voice = koreanVoice;
+
+        synth.speak(utterance);
+        if (synth.paused) synth.resume();
+      } catch (err) {
+        // 음성 읽기를 지원하지 않는 환경에서는 안내 문구만 표시합니다.
+      }
+    }
+
     function initFloatingActions() {
       const cheerBtn = document.getElementById('floating-cheer-btn');
       if (cheerBtn) {
@@ -1250,8 +1385,10 @@
           const rect = cheerBtn.getBoundingClientRect();
           const cx = e.clientX || rect.left + rect.width / 2;
           const cy = e.clientY || rect.top;
+          playCheerSound();
           spawnCheerParticles(cx, cy);
           showToast('든든한 응원 감사합니다!');
+          speakCheerThanks();
         });
       }
     }
