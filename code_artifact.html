@@ -842,6 +842,7 @@
   <audio id="bgm" autoplay loop preload="auto">
       <source src="bgm.mp3" type="audio/mpeg">
   </audio>
+  <audio id="cheer-voice" src="cheer-thanks.wav" preload="auto"></audio>
 
   <!-- 토스트 알림 -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-navy text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg border border-skyLight/30 opacity-0 pointer-events-none transition-all duration-300 translate-y-[-10px] whitespace-nowrap">
@@ -1259,8 +1260,22 @@
         const ctx = cheerAudioCtx;
         const now = ctx.currentTime + 0.01;
         const master = ctx.createGain();
-        master.gain.setValueAtTime(0.28, now);
-        master.connect(ctx.destination);
+        master.gain.setValueAtTime(1, now);
+
+        // 소리가 크게 나도록 키우되, 찢어지는 소리는 리미터로 눌러 줍니다.
+        const limiter = ctx.createDynamicsCompressor();
+        limiter.threshold.setValueAtTime(-10, now);
+        limiter.knee.setValueAtTime(8, now);
+        limiter.ratio.setValueAtTime(10, now);
+        limiter.attack.setValueAtTime(0.003, now);
+        limiter.release.setValueAtTime(0.18, now);
+
+        const output = ctx.createGain();
+        output.gain.setValueAtTime(1.25, now);
+
+        master.connect(limiter);
+        limiter.connect(output);
+        output.connect(ctx.destination);
 
         // 띵: 맑은 종소리
         [
@@ -1354,7 +1369,44 @@
       });
     }
 
+    let bgmDuckTimer = null;
+
+    function duckBgmForCheer(durationMs) {
+      const bgm = document.getElementById('bgm');
+      if (!bgm || bgm.paused || bgm.muted) return;
+      bgm.volume = 0.15;
+      clearTimeout(bgmDuckTimer);
+      bgmDuckTimer = setTimeout(() => {
+        bgm.volume = 0.55;
+      }, durationMs);
+    }
+
+    function playCheerVoiceFile() {
+      const voice = document.getElementById('cheer-voice');
+      if (!voice) return false;
+
+      try {
+        voice.pause();
+        voice.currentTime = 0;
+        voice.volume = 1;
+        voice.muted = false;
+        duckBgmForCheer(2800);
+        const pending = voice.play();
+        if (pending && typeof pending.catch === 'function') {
+          pending.catch(() => speakCheerThanksFallback());
+        }
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
     function speakCheerThanks() {
+      if (playCheerVoiceFile()) return;
+      speakCheerThanksFallback();
+    }
+
+    function speakCheerThanksFallback() {
       if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') return;
 
       try {
