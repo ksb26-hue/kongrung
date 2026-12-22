@@ -313,7 +313,7 @@
       letter-spacing: 0.14em;
     }
   </style>
-  <link rel="preload" href="bgm.mp3" as="audio" type="audio/mpeg">
+  <link rel="preload" href="bgm.mp3" as="audio" type="audio/mpeg" fetchpriority="high">
 </head>
 <body>
 
@@ -839,7 +839,7 @@
     </div>
   </div>
 
-  <audio id="bgm" autoplay loop preload="auto">
+  <audio id="bgm" autoplay loop preload="auto" fetchpriority="high">
       <source src="bgm.mp3" type="audio/mpeg">
   </audio>
   <audio id="cheer-voice" src="cheer-thanks.wav" preload="auto"></audio>
@@ -1091,8 +1091,10 @@
       const btn = document.getElementById('bgm-toggle');
       if (!audio) return;
 
-      audio.volume = 0.55;
+      const normalVolume = 0.55;
+      audio.volume = normalVolume;
       audio.loop = true;
+      audio.muted = false;
       let userPaused = false;
       let interacted = false;
       let listening = true;
@@ -1103,6 +1105,7 @@
         'touchstart',
         'touchmove',
         'touchend',
+        'touchcancel',
         'mousedown',
         'mouseup',
         'click',
@@ -1145,7 +1148,9 @@
       }
 
       function playAudible() {
+        if (userPaused) return;
         audio.muted = false;
+        if (audio.volume === 0) audio.volume = normalVolume;
         let pending;
         try {
           pending = audio.play();
@@ -1163,12 +1168,14 @@
       }
 
       function unlock(event) {
-        if (userPaused || isAudible()) {
-          if (isAudible()) removeUnlockListeners();
+        if (userPaused) return;
+        if (isAudible()) {
+          removeUnlockListeners();
           return;
         }
         if (isToggleTarget(event)) return;
         interacted = true;
+        // 터치나 스크롤 이벤트 처리 중에 바로 재생을 요청합니다.
         playAudible();
       }
 
@@ -1195,53 +1202,16 @@
       audio.addEventListener('pause', () => setUi(false));
       audio.addEventListener('volumechange', () => setUi(isAudible()));
 
-      // 음소거 자동재생은 브라우저가 허용하는 경우가 많습니다.
-      // 소리가 꺼진 채로 미리 재생해 두고, 첫 터치나 스크롤에서 음소거를 해제합니다.
-      audio.muted = true;
-      let initial;
-      try {
-        initial = audio.play();
-      } catch (err) {
-        initial = null;
-      }
-
-      const afterInitial = () => {
-        if (interacted || userPaused) return;
-        audio.muted = false;
-        let audibleAttempt;
-        try {
-          audibleAttempt = audio.play();
-        } catch (err) {
-          if (!audio.paused) audio.muted = true;
-          setUi(false);
-          return;
-        }
-        if (audibleAttempt && typeof audibleAttempt.then === 'function') {
-          audibleAttempt.then(() => {
-            if (!interacted && !userPaused && !audio.muted) markPlaying();
-          }).catch(() => {
-            if (interacted || userPaused) return;
-            if (!audio.paused) {
-              audio.muted = true;
-              audio.play().catch(() => {});
-            }
-            setUi(false);
-          });
-        } else {
-          markPlaying();
-        }
-      };
-
-      if (initial && typeof initial.then === 'function') {
-        initial.then(afterInitial).catch(() => {
-          if (!interacted) audio.muted = false;
-          setUi(false);
+      // 파일이 늦게 준비되면, 이미 터치나 스크롤이 있었던 경우 준비되는 즉시 다시 재생합니다.
+      ['loadeddata', 'canplay', 'canplaythrough'].forEach((name) => {
+        audio.addEventListener(name, () => {
+          if (interacted && !userPaused && !isAudible()) playAudible();
         });
-      } else {
-        afterInitial();
-      }
+      });
 
-      setUi(false);
+      // 브라우저가 허용하면 진입 즉시 재생합니다. 막히면 첫 터치나 스크롤을 기다립니다.
+      playAudible();
+      setUi(isAudible());
     }
 
     /**
